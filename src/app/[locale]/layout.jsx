@@ -7,7 +7,6 @@ import { archivo, mono } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
 import { getProfile } from "@/lib/content";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import TechBackground from "@/components/TechBackground";
 import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -100,7 +99,6 @@ export default async function LocaleLayout({ children, params }) {
           {t("skip")}
         </a>
         <ThemeProvider>
-          <TechBackground />
           <NextIntlClientProvider messages={messages}>
             <Header year={year} />
             {/* pt-16 clears the fixed header for every route. */}
