@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
-import { FiSun, FiMoon } from "react-icons/fi";
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -13,22 +12,27 @@ export default function ThemeToggle() {
 
   const isDark = resolvedTheme === "dark";
 
+  // Before mount the theme is unknown, so the label stays generic rather than
+  // announcing a state that may be wrong.
+  const label = mounted
+    ? `${t("toggle")} (${isDark ? t("light") : t("dark")})`
+    : t("toggle");
+
   return (
     <button
       type="button"
-      aria-label={t("toggle")}
+      aria-label={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition-colors hover:text-fg"
+      className="grid h-11 w-11 place-items-center border border-border transition-colors hover:border-accent"
     >
-      {mounted ? (
-        isDark ? (
-          <FiSun className="h-[18px] w-[18px]" />
-        ) : (
-          <FiMoon className="h-[18px] w-[18px]" />
-        )
-      ) : (
-        <span className="h-[18px] w-[18px]" />
-      )}
+      {/* A filled square in the signal colour, hollowing out in light mode -
+          the same swatch metaphor the status bar uses, not a sun/moon cliche. */}
+      <span
+        aria-hidden="true"
+        className={`h-3.5 w-3.5 border border-accent transition-colors ${
+          mounted && !isDark ? "bg-transparent" : "bg-accent"
+        }`}
+      />
     </button>
   );
 }

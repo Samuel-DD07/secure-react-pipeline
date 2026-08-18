@@ -6,7 +6,7 @@
   "date": "2024-09-01",
   "title": "Plateforme Reset-Leadership (LMS)",
   "description": {
-    "fr": "Développement d'une plateforme complète de gestion de contenus, de formations (LMS) et d'outils de leadership, avec Laravel, React.js, Tailwind CSS, la Graph API, Azure et GitHub.",
+    "fr": "Développement d’une plateforme complète de gestion de contenus, de formations (LMS) et d’outils de leadership, avec Laravel, React.js, Tailwind CSS, la Graph API, Azure et GitHub.",
     "en": "Development of a complete platform for content management, training (LMS) and leadership tools, using Laravel, React.js, Tailwind CSS, the Graph API, Azure and GitHub."
   },
   "tags": [

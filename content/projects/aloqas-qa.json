@@ -6,7 +6,7 @@
   "date": "2024-05-03",
   "title": "Aloqas - Chatbot IA Question Answering",
   "description": {
-    "fr": "Chatbot d'IA de Question Answering comparant trois modèles (SqueezeBERT, BERT et DeBERTa), développé avec Python, TensorFlow, Hugging Face et Streamlit.",
+    "fr": "Chatbot d’IA de Question Answering comparant trois modèles (SqueezeBERT, BERT et DeBERTa), développé avec Python, TensorFlow, Hugging Face et Streamlit.",
     "en": "Question Answering AI chatbot comparing three models (SqueezeBERT, BERT and DeBERTa), built with Python, TensorFlow, Hugging Face and Streamlit."
   },
   "tags": [
@@ -27,7 +27,7 @@
       "Innovation",
       "Résolution de problèmes",
       "Machine Learning",
-      "Esprit d'analyse"
+      "Esprit d’analyse"
     ],
     "en": [
       "Innovation",

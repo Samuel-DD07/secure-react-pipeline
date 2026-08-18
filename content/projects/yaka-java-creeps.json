@@ -5,7 +5,7 @@
   "date": "2025-02-01",
   "title": "Yaka Creeps - IA de jeu (Java)",
   "description": {
-    "fr": "Développement d'une intelligence artificielle de jeu (Creeps) en Java, avec stratégies de déplacement et prise de décision.",
+    "fr": "Développement d’une intelligence artificielle de jeu (Creeps) en Java, avec stratégies de déplacement et prise de décision.",
     "en": "Development of a game AI (Creeps) in Java, with movement strategies and decision-making."
   },
   "tags": [

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const PROJECTS_DIR = path.join(CONTENT_DIR, "projects");
@@ -24,14 +25,20 @@ export function loc(value, locale) {
   return value;
 }
 
-/** Read + parse every JSON file in content/projects. */
-function readRawProjects() {
+/**
+ * Read + parse every JSON file in content/projects.
+ *
+ * Wrapped in React's cache() so the directory is read and parsed once per
+ * request instead of once per caller - getAllProjects, getProject and
+ * getAllProjectSlugs each used to re-read all of it.
+ */
+const readRawProjects = cache(() => {
   if (!fs.existsSync(PROJECTS_DIR)) return [];
   return fs
     .readdirSync(PROJECTS_DIR)
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(fs.readFileSync(path.join(PROJECTS_DIR, f), "utf8")));
-}
+});
 
 /** All projects, localized and sorted (order asc, then date desc). */
 export function getAllProjects(locale) {
@@ -78,8 +85,13 @@ function localizeProject(p, locale) {
   };
 }
 
-/** Profile, with localized fields resolved for the given locale. */
-export function getProfile(locale) {
+/**
+ * Profile, with localized fields resolved for the given locale.
+ *
+ * Cached per (locale) for the request: the layout reads it for the header,
+ * footer and JSON-LD, and each page reads it again.
+ */
+export const getProfile = cache((locale) => {
   const raw = JSON.parse(
     fs.readFileSync(path.join(CONTENT_DIR, "profile.json"), "utf8")
   );
@@ -107,4 +119,4 @@ export function getProfile(locale) {
       items: s.items,
     })),
   };
-}
+});

@@ -1,0 +1,41 @@
+{
+  "slug": "foliohealth",
+  "category": "web",
+  "order": 1,
+  "date": "2026-07-23",
+  "title": "FolioHealth - Bilan de santé de portefeuille",
+  "description": {
+    "fr": "Projet de fin d’études FinTech (EPITA Summer School 2026). Un tableau de bord qui lit un export CSV de courtier et répond par un seul chiffre : un Portfolio Health Score sur 100, adossé à la concentration, la volatilité, le Sharpe et le drawdown, assorti de recommandations en langage clair. Le moteur financier est du Python pur sans I/O, et une stratégie de prix à trois niveaux — yfinance, cache SQLite, puis historiques simulés pour 33 instruments — rend la démonstration parfaitement fonctionnelle hors ligne.",
+    "en": "FinTech capstone project (EPITA Summer School 2026). A dashboard that reads a broker CSV export and answers with a single number: a Portfolio Health Score out of 100, built on concentration, volatility, Sharpe and drawdown, with plain-language recommendations. The finance engine is pure Python with no I/O, and a three-level price strategy — yfinance, SQLite cache, then deterministic mock histories for 33 instruments — makes the demo work fully offline."
+  },
+  "tags": [
+    "React",
+    "Vite",
+    "FastAPI",
+    "Python",
+    "SQLite",
+    "JWT",
+    "yfinance"
+  ],
+  "link": "https://lazy-finance-five.vercel.app/",
+  "repo": "https://github.com/UsrRed/FolioHealth",
+  "cover": "/images/projets/foliohealth/cover.webp",
+  "images": [
+    "/images/projets/foliohealth/1.webp",
+    "/images/projets/foliohealth/2.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Modélisation financière",
+      "Conception d’API",
+      "Rigueur analytique",
+      "Vulgarisation"
+    ],
+    "en": [
+      "Financial modelling",
+      "API design",
+      "Analytical rigour",
+      "Explaining complexity"
+    ]
+  }
+}

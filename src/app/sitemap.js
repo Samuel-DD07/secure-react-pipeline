@@ -3,7 +3,9 @@ import { routing } from "@/i18n/routing";
 import { getAllProjectSlugs } from "@/lib/content";
 
 export default function sitemap() {
-  const staticPaths = ["", "/about", "/projets", "/contact"];
+  // /about and /contact are sections of the home page now, not routes; they
+  // 308 to their anchors (see next.config.mjs) and must not be listed here.
+  const staticPaths = ["", "/projets"];
   const slugs = getAllProjectSlugs();
   const now = new Date();
   const entries = [];

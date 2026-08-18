@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8B5CF6" />
-      <stop offset="1" stop-color="#6366F1" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)" />
-  <text x="32" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central" letter-spacing="-1">SD</text>
+  <rect width="64" height="64" fill="#0E0E0E" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#2D5FEA" stroke-width="2" />
+  <text x="32" y="35" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="28" font-weight="700" fill="#5C8AFF" text-anchor="middle" dominant-baseline="central" letter-spacing="-1">SD</text>
 </svg>

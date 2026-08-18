@@ -1,0 +1,42 @@
+{
+  "slug": "veritag",
+  "category": "web3",
+  "order": 0,
+  "date": "2026-07-21",
+  "title": "Veritag - Passeport produit NFC & blockchain",
+  "description": {
+    "fr": "Sceau NFC cryptographique et passeport blockchain pour authentifier un produit physique. Une puce NTAG 424 DNA signe chaque scan (cryptogramme SUN AES-128) et un NFT Solana ancre la provenance ; le consommateur pose son téléphone sur la bouteille, sans application, et lit AUTHENTIQUE ou NON AUTHENTIQUE. Le compteur de taps inscrit dans l’URL ne pouvant que croître, une puce clonée est détectée et nommée. Aligné sur le Passeport Numérique de Produit européen, obligatoire en 2027.",
+    "en": "A cryptographic NFC seal and blockchain passport that authenticates a physical product. An NTAG 424 DNA chip signs every scan (AES-128 SUN cryptogram) and a Solana NFT anchors provenance; the buyer taps the bottle with a phone — no app — and reads AUTHENTIC or NOT AUTHENTIC. Because the tap counter stamped into the URL only ever goes up, a cloned chip is caught and named. Aligned with the EU Digital Product Passport, mandatory from 2027."
+  },
+  "tags": [
+    "Next.js",
+    "Solana",
+    "NFC / NTAG 424 DNA",
+    "AES-128",
+    "Prisma",
+    "PostgreSQL",
+    "Arweave",
+    "Tailwind CSS"
+  ],
+  "link": "https://veritag-app.vercel.app/",
+  "repo": "https://github.com/UsrRed/Veritag",
+  "cover": "/images/projets/veritag/cover.webp",
+  "images": [
+    "/images/projets/veritag/1.webp",
+    "/images/projets/veritag/2.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Étude de marché",
+      "Cryptographie appliquée",
+      "Analyse de risque",
+      "Vision produit"
+    ],
+    "en": [
+      "Market research",
+      "Applied cryptography",
+      "Risk analysis",
+      "Product vision"
+    ]
+  }
+}

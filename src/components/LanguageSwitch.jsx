@@ -1,23 +1,28 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 export default function LanguageSwitch() {
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
   const t = useTranslations("lang");
   const other = locale === "fr" ? "en" : "fr";
 
+  // A real <Link> rather than a router.replace() button: switching language is
+  // navigation, so it should carry an href (middle-click, open-in-new-tab,
+  // hover preview) and be announced as a link.
   return (
-    <button
-      type="button"
+    <Link
+      href={pathname}
+      locale={other}
+      hrefLang={other}
       aria-label={t("switch")}
-      onClick={() => router.replace(pathname, { locale: other })}
-      className="grid h-9 min-w-9 place-items-center rounded-full border border-border px-2 text-sm font-semibold text-muted transition-colors hover:text-fg"
+      className="grid h-11 min-w-11 place-items-center border border-border px-2 font-mono text-[0.6875rem] font-bold uppercase tracking-hud text-muted transition-colors hover:border-accent hover:text-accent-text"
     >
-      {other.toUpperCase()}
-    </button>
+      <span lang={other} translate="no">
+        {other}
+      </span>
+    </Link>
   );
 }

@@ -1,8 +1,8 @@
 # Secure React Pipeline
 
-Personal portfolio of **Samuel Dorismond** ([dorismond.fr](https://dorismond.fr)) — a bilingual **Next.js** website shipped through a fully automated **DevSecOps pipeline** on GitHub Actions.
+Personal portfolio of **Samuel Dorismond** ([dorismond.fr](https://dorismond.fr)) - a bilingual **Next.js** website shipped through a fully automated **DevSecOps pipeline** on GitHub Actions.
 
-This project has two faces: a modern, SEO-optimized portfolio (the product), and a security-first CI/CD pipeline (the engineering showcase) that embeds automated security checks — SAST, SCA, and Secrets Detection — into the development workflow to catch vulnerabilities before they reach production.
+This project has two faces: a modern, SEO-optimized portfolio (the product), and a security-first CI/CD pipeline (the engineering showcase) that embeds automated security checks - SAST, SCA, and Secrets Detection - into the development workflow to catch vulnerabilities before they reach production.
 
 ## Live Deployments
 
@@ -13,10 +13,10 @@ This project has two faces: a modern, SEO-optimized portfolio (the product), and
 
 ## The Website
 
-- **Framework:** Next.js 15 (App Router, JavaScript/JSX) — server rendering + static generation for excellent SEO
+- **Framework:** Next.js 15 (App Router, JavaScript/JSX) - server rendering + static generation for excellent SEO
 - **i18n:** bilingual FR/EN with locale routing (`/fr`, `/en`) via `next-intl`, `hreflang` and per-page canonicals
 - **Styling:** Tailwind CSS, dark/light theme (`next-themes`), animated "tech" particle background
-- **Content as files (no backend):** everything lives in `content/` — edit a file + `git push` to update the site
+- **Content as files (no backend):** everything lives in `content/` - edit a file + `git push` to update the site
 - **SEO:** metadata & Open Graph per page, `sitemap.xml`, `robots.txt`, JSON-LD (Person / CreativeWork)
 - **Images:** optimized to WebP via `next/image`
 - **Analytics:** `@vercel/analytics`
@@ -56,7 +56,7 @@ graph TD
     I --> J[Vercel Git integration: preview per PR, production on main]
 ```
 
-The pipeline ([`.github/workflows/security-pipeline.yml`](.github/workflows/security-pipeline.yml)) runs, on every push and pull request to `main`: security scans → lint + unit tests (Jest) → end-to-end tests (Playwright). **Deployment is handled by Vercel's native Git integration** — every pull request gets a preview deployment, and merges to `main` deploy to production ([dorismond.fr](https://dorismond.fr)).
+The pipeline ([`.github/workflows/security-pipeline.yml`](.github/workflows/security-pipeline.yml)) runs, on every push and pull request to `main`: security scans → lint + unit tests (Jest) → end-to-end tests (Playwright). **Deployment is handled by Vercel's native Git integration** - every pull request gets a preview deployment, and merges to `main` deploy to production ([dorismond.fr](https://dorismond.fr)).
 
 ---
 
@@ -81,7 +81,7 @@ Security is only effective if it prevents bad code from shipping. This pipeline 
 * **SCA**: Flags builds containing high- or critical-severity CVEs.
 
 ### Quality Gates Before Deploy
-Deployment is gated behind **lint**, **Jest unit tests** and **Playwright end-to-end tests** — a build only ships if every gate is green.
+Deployment is gated behind **lint**, **Jest unit tests** and **Playwright end-to-end tests** - a build only ships if every gate is green.
 
 ### Performance and Caching Optimizations
 * **Incremental Scanning**: Gitleaks only scans the commit range of the Pull Request, preventing slow scans on larger repositories.
@@ -115,4 +115,4 @@ The scans run out of the box. Gitleaks uses the built-in `GITHUB_TOKEN`; no extr
 
 ---
 
-Built by [Samuel Dorismond](https://www.dorismond.fr) — Engineering student at EPITA & Cybersecurity Engineering apprentice at Cyber Test Systems.
+Built by [Samuel Dorismond](https://www.dorismond.fr) - Engineering student at EPITA & Cybersecurity Engineering apprentice at Cyber Test Systems.

@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 /**
  * Animated "motherboard" background: PCB-style traces, pads and lots of
  * multi-color pulsing LEDs. Data signals travel in clean right-angle segments
- * (up/down/left/right) toward the cursor — like traces on a board — then orbit
+ * (up/down/left/right) toward the cursor - like traces on a board - then orbit
  * the cursor for ~10s and fade out. Each click spawns a burst of 10 signals
  * from the page edges (spam-friendly, capped for performance).
  *
@@ -33,12 +33,26 @@ export default function TechBackground() {
     ).matches;
     const isDark = resolvedTheme !== "light";
 
-    const TRACE = isDark ? "rgba(139,92,246,0.16)" : "rgba(99,102,241,0.13)";
-    const PAD = isDark ? "rgba(167,139,250,0.5)" : "rgba(99,102,241,0.4)";
-    const ACCENT = isDark ? "139,92,246" : "99,102,241";
-    const LED_COLORS = ["#8B5CF6", "#6366F1", "#8B5CF6", "#22D3EE", "#34D399", "#F472B6", "#FBBF24"];
-    const SIGNAL_COLORS = ["#A78BFA", "#22D3EE", "#818CF8", "#34D399", "#F472B6"];
-    const glowAlpha = isDark ? 1 : 0.72;
+    // Recoloured to the SIGNAL palette: the board is drawn in the page's own
+    // foreground colour at very low alpha, and only the live parts - pads,
+    // LEDs, travelling signals - carry the accent. The old multi-hue LEDs
+    // (cyan/pink/amber) would be the only other hues on the whole site.
+    // The glow layer composites additively, so the live parts use the
+    // text-weight accent rather than the deep signal blue - a navy added onto
+    // black barely moves a pixel.
+    const TRACE = isDark ? "rgba(233,236,243,0.09)" : "rgba(14,14,14,0.10)";
+    const PAD = isDark ? "rgba(92,138,255,0.45)" : "rgba(27,58,138,0.4)";
+    const ACCENT = isDark ? "92,138,255" : "27,58,138";
+    const LED_COLORS = isDark
+      ? ["#5C8AFF", "#E9ECF3", "#5C8AFF", "#2D5FEA", "#7FA9FF"]
+      : ["#1B3A8A", "#0E0E0E", "#1B3A8A", "#2D5FEA", "#3457A8"];
+    const SIGNAL_COLORS = isDark
+      ? ["#5C8AFF", "#E9ECF3", "#2D5FEA"]
+      : ["#1B3A8A", "#0E0E0E", "#2D5FEA"];
+    // The glow layer composites additively, which can only lighten - on the
+    // paper theme it is nearly a no-op, so it is dialled right down and the
+    // static trace layer (drawn source-over) carries the effect instead.
+    const glowAlpha = isDark ? 1 : 0.35;
 
     const ORBIT_ENTER = 26;
     const ORBIT_DUR = 1;
@@ -364,9 +378,24 @@ export default function TechBackground() {
       spawnBurst(10);
     }
 
+    // Rebuilding reallocates both canvases and re-renders the static trace
+    // layer, so it must not run per resize event. On touch devices the address
+    // bar collapsing/expanding fires resize continuously while scrolling and
+    // only changes the height - ignore those outright.
+    let resizeTimer = 0;
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    function onResize() {
+      if (coarsePointer && canvas.clientWidth === width) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        build();
+        start();
+      }, 150);
+    }
+
     build();
     start();
-    window.addEventListener("resize", build);
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
@@ -375,7 +404,8 @@ export default function TechBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", build);
+      clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -388,9 +418,10 @@ export default function TechBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-[1600ms] ease-out ${
-        visible ? "opacity-100" : "opacity-0"
-      }`}
+      /* Held at 55%: the board used to run at full strength behind a page of
+         cards, and now it sits directly under body copy for the whole scroll. */
+      className={`pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-[1600ms] ease-out ${visible ? "opacity-[0.55]" : "opacity-0"
+        }`}
     />
   );
 }

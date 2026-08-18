@@ -2,28 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- Design tokens (RGB channels, consumed by tailwind.config.js) ---- */
+/* ============================================================================
+ * SIGNAL - design tokens
+ *
+ * A flat ground and one signal colour. There are no grays and no gradients in
+ * this system: the dark theme is a single #0E0E0E plane from edge to edge, and
+ * every division in it is drawn with a blue hairline rather than a lighter box.
+ * Contrast and scale do the work that tonal steps used to.
+ *
+ * The accent exists in three roles because they carry different contrast
+ * obligations, and picking the wrong one breaks WCAG AA:
+ *   --accent       the signal. Fills, rules, ticks, focus ring. A deep blue, so
+ *                  it is dark enough to carry light text on top of it.
+ *   --accent-ink   whatever sits ON an accent fill. Light, not dark - the fill
+ *                  is navy (5.19:1 in dark, 9.45:1 in light).
+ *   --accent-text  the accent rendered AS text on the ground. Per-theme: the
+ *                  deep blue is only 3.6:1 on black, so the dark theme lifts it
+ *                  to a brighter blue (6.01:1) while paper keeps the navy.
+ * ==========================================================================*/
+
+/* Dark is the designed state; light is the paper counterpart, and both are
+   first-class - the section bands invert on purpose. */
 :root {
-  --bg: 250 250 250; /* #FAFAFA */
-  --surface: 255 255 255; /* #FFFFFF */
-  --surface-2: 244 244 245; /* #F4F4F5 */
-  --border: 228 228 231; /* #E4E4E7 */
-  --fg: 10 10 11; /* #0A0A0B */
-  --muted: 82 82 91; /* #52525B */
+  color-scheme: dark;
+
+  /* One plane. surface and surface-2 are deliberately identical to --bg:
+     panels are defined by their hairline, never by a lighter gray fill. */
+  --bg: 14 14 14; /* #0E0E0E */
+  --surface: 14 14 14;
+  --surface-2: 14 14 14;
+  --border: 31 42 68; /* #1F2A44 - a navy hairline, not a gray one */
+  --fg: 233 236 243; /* #E9ECF3 - cool off-white, never pure #FFF */
+  --muted: 138 148 173; /* #8A94AD - 6.36:1 on the ground */
+
+  --accent: 45 95 234; /* #2D5FEA - 3.62:1 on the ground (non-text floor is 3) */
+  --accent-ink: 244 247 255; /* #F4F7FF - 5.19:1 on the signal */
+  --accent-text: 92 138 255; /* #5C8AFF - 6.01:1 on the ground */
+
+  /* How hard the hero portrait is veiled back down to the ground. The shot is
+     lit on a near-white sweep: on paper that sweep already IS the page, but on
+     black it would arrive as a bright halo, so only the dark theme veils it.
+     Kept low - just enough to seat the sweep, not enough to dim the face.
+     The mask already dissolves the sweep in every direction, so the veil only
+     has to catch what leaks past it; anything higher and the face - which is
+     the darkest thing in the frame - disappears into the ground with it.
+     --photo-lift is the counterweight: the subject is dark-toned on a bright
+     backdrop, so on the dark theme the midtones need lifting back out. */
+  --photo-veil: 0.08;
+  --photo-lift: 1.16;
+  /* Strength of the vignette that closes the plate down to the ground around
+     the face. Dark only: on paper the studio sweep already is the page, so
+     the mask alone dissolves it and any vignette just washes the face out. */
+  --photo-vignette: 1;
+
+  /* The inverted band: a light strip inside the dark page (and vice versa). */
+  --band-bg: 242 244 249;
+  --band-fg: 14 14 14;
+  --band-border: 203 209 224;
+  /* The band inverts the ground, so it also has to invert the accent: the
+     bright blue that reads on black would vanish on the paper strip. */
+  --band-accent: 27 58 138;
 }
 
-.dark {
-  --bg: 10 10 11; /* #0A0A0B */
-  --surface: 22 23 25; /* #161719 */
-  --surface-2: 30 31 34; /* #1E1F22 */
-  --border: 38 39 43; /* #26272B */
-  --fg: 245 245 247; /* #F5F5F7 */
-  --muted: 161 161 170; /* #A1A1AA */
+.light {
+  color-scheme: light;
+
+  --bg: 242 244 249; /* #F2F4F9 - cool paper, never pure #FFF */
+  --surface: 242 244 249;
+  --surface-2: 242 244 249;
+  --border: 203 209 224; /* #CBD1E0 */
+  --fg: 14 14 14; /* #0E0E0E */
+  --muted: 82 90 108; /* #525A6C - 6.28:1 on paper */
+
+  --accent: 27 58 138; /* #1B3A8A - navy reads as the signal on paper */
+  --accent-ink: 242 244 249; /* 9.45:1 on the signal */
+  --accent-text: 27 58 138; /* the same navy: 9.45:1 as text on paper */
+
+  --photo-veil: 0;
+  --photo-lift: 1;
+  --photo-vignette: 0;
+
+  --band-bg: 14 14 14;
+  --band-fg: 233 236 243;
+  --band-border: 31 42 68;
+  --band-accent: 92 138 255;
+}
+
+/* Pages rendered outside next-themes (the root not-found has no provider, so
+ * no .light/.dark class ever lands on <html>) still have to honour the system
+ * preference. Guarded so it can never override an explicit theme choice. */
+@media (prefers-color-scheme: light) {
+  :root:not(.light):not(.dark) {
+    color-scheme: light;
+
+    --bg: 242 244 249;
+    --surface: 242 244 249;
+    --surface-2: 242 244 249;
+    --border: 203 209 224;
+    --fg: 14 14 14;
+    --muted: 82 90 108;
+    --accent: 27 58 138;
+    --accent-ink: 242 244 249;
+    --accent-text: 27 58 138;
+    --photo-veil: 0;
+    --photo-lift: 1;
+    --photo-vignette: 0;
+
+    --band-bg: 14 14 14;
+    --band-fg: 233 236 243;
+    --band-border: 31 42 68;
+    --band-accent: 92 138 255;
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* The fixed header would otherwise sit on top of any #anchor target. */
+    scroll-padding-top: 5rem;
+    scrollbar-color: rgb(var(--border)) rgb(var(--bg));
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
@@ -32,55 +129,163 @@
   h2,
   h3,
   h4 {
-    @apply font-heading tracking-tight;
+    @apply font-display tracking-tight;
+    text-wrap: balance;
   }
   ::selection {
-    background: rgb(99 102 241 / 0.3);
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-ink));
   }
   :focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+  /* Every motion in this system is decorative; none of it conveys state. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-container px-6;
+    @apply mx-auto w-full max-w-container px-6 lg:px-10;
   }
-  .gradient-accent {
-    @apply bg-gradient-to-r from-accent-from to-accent-to;
+
+  /* ---- The HUD layer -----------------------------------------------------
+     Monospace, uppercase, widely tracked, small. Everything machine-readable
+     wears it: section indices, counts, metadata, the status bar. */
+  /* leading-none would be right for a single row, but HUD text wraps on
+     narrow screens - the role line in the hero runs to two lines on a
+     phone, and at 11px those lines have to be told apart. */
+  .hud {
+    @apply font-mono text-[0.6875rem] font-medium uppercase leading-[1.45] tracking-hud text-muted;
   }
-  .text-gradient {
-    @apply bg-gradient-to-r from-accent-from to-accent-to bg-clip-text text-transparent;
+  .hud-strong {
+    @apply hud text-fg;
   }
-  .pill {
-    @apply inline-flex items-center rounded-full border border-border bg-surface-2 px-3 py-1 text-[0.8125rem] font-medium text-muted;
+  .hud-accent {
+    @apply hud text-accent-text;
   }
-  .card {
-    @apply rounded-2xl border border-border bg-surface transition-all duration-200;
+
+  /* ---- Display type ------------------------------------------------------
+     Uppercase, 900, negatively tracked. The sizes are fluid because the whole
+     point of the scale is that it stays edge-to-edge at every width. */
+  .display {
+    @apply font-display font-black uppercase leading-[0.85] tracking-display;
   }
-  .card-hover {
-    @apply hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_0_0_1px_rgb(99_102_241/0.3),0_12px_40px_-12px_rgb(99_102_241/0.35)];
+  .display-hero {
+    @apply display text-[clamp(3rem,13vw,11rem)];
   }
+  .display-lg {
+    @apply display text-[clamp(2.25rem,7vw,5rem)];
+  }
+  .display-md {
+    @apply display text-[clamp(1.5rem,3.5vw,2.5rem)];
+  }
+  /* Filled glyphs replaced by a hairline outline - the second voice in every
+     section heading. Kept aria-hidden wherever it repeats the real text. */
+  .display-outline {
+    color: transparent;
+    /* At 1px the deep signal blue is too dim to read as a glyph edge, so the
+       outline uses the text-weight accent. */
+    -webkit-text-stroke: 1px rgb(var(--accent-text));
+  }
+
+  /* ---- Marquee -----------------------------------------------------------
+     A full-bleed track of two identical halves, translated -50%. */
+  .marquee-mask {
+    @apply relative w-full overflow-hidden;
+  }
+  .marquee-track {
+    @apply flex w-max shrink-0 items-center gap-[0.3em] whitespace-nowrap animate-marquee;
+  }
+  .marquee-mask:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---- Surfaces ----------------------------------------------------------
+     Square corners, hairline borders, no shadows. The only depth cue is the
+     border lightening on hover. */
+  .panel {
+    @apply border border-border bg-surface transition-colors duration-200;
+  }
+  .panel-hover {
+    /* surface-2 === surface in this system, so the hover cue is a faint wash
+       of the signal plus the border lighting up - never a gray box. */
+    @apply hover:border-accent hover:bg-accent/[0.07];
+  }
+  /* Technical corner ticks - two L-brackets pinned to opposite corners. */
+  .ticked {
+    @apply relative;
+  }
+  .ticked::before,
+  .ticked::after {
+    content: "";
+    @apply pointer-events-none absolute h-3 w-3 border-accent opacity-70;
+  }
+  .ticked::before {
+    @apply left-2 top-2 border-l border-t;
+  }
+  .ticked::after {
+    @apply bottom-2 right-2 border-b border-r;
+  }
+  .rule-dotted {
+    @apply border-t border-dotted border-border;
+  }
+
+  /* ---- Tags / chips ------------------------------------------------------ */
+  .tag {
+    @apply inline-flex items-center border border-border bg-surface-2 px-2.5 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-hud text-muted;
+  }
+  .tag-accent {
+    @apply tag border-accent/50 text-accent-text;
+  }
+
+  /* ---- Buttons -----------------------------------------------------------
+     The clipped top-right corner is the system's one shape signature. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 text-base font-semibold transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-mono text-xs font-bold uppercase tracking-hud transition-colors duration-200;
   }
-  .btn-primary {
-    @apply btn gradient-accent text-white hover:opacity-90 hover:shadow-[0_8px_30px_-8px_rgb(99_102_241/0.6)];
+  .btn-accent {
+    @apply btn bg-accent text-accent-ink hover:bg-fg hover:text-bg;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   }
-  .btn-outline {
-    @apply btn border border-border bg-transparent text-fg hover:border-accent/50 hover:bg-surface;
+  .btn-ghost {
+    @apply btn border border-border text-fg hover:border-accent hover:text-accent-text;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+
+  /* Inline links get a real underline - colour alone never marks them. */
+  .link-underline {
+    @apply underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  /* Visible only while focused - the skip link. */
+  .skip-link {
+    @apply sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[200] focus-visible:border focus-visible:border-accent focus-visible:bg-bg focus-visible:px-4 focus-visible:py-2 focus-visible:font-mono focus-visible:text-xs focus-visible:font-bold focus-visible:uppercase focus-visible:tracking-hud focus-visible:text-fg;
   }
 }
 
-/* Custom scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
+/* Browser surfaces carry the design too. */
+::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgb(var(--surface));
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb {
   background-color: rgb(var(--border));
-  border-radius: 20px;
-  border: 3px solid rgb(var(--surface));
+  border: 3px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--accent));
 }

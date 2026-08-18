@@ -32,3 +32,6 @@ yarn-error.log*
 /test-results/
 .local-browsers/
 .vercel
+
+CLAUDE.md
+*.claude

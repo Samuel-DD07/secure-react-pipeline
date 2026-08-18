@@ -38,7 +38,9 @@ export default function Reveal({ children, delay = 0, className }) {
         opacity: shown ? 1 : 0,
         transform: shown ? "none" : "translateY(16px)",
         transition: `opacity 0.5s ease-out ${delay}s, transform 0.5s ease-out ${delay}s`,
-        willChange: "opacity, transform",
+        // Dropped once revealed: will-change is a hint for animation that is
+        // about to happen, not a property to leave on at rest.
+        willChange: shown ? "auto" : "opacity, transform",
       }}
     >
       {children}

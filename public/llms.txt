@@ -1,11 +1,11 @@
-# Samuel Dorismond — Portfolio
+# Samuel Dorismond - Portfolio
 
 > Personal portfolio of Samuel Dorismond: EPITA engineering student and Cybersecurity Engineering apprentice at Cyber Test Systems. A bilingual (FR/EN) site showcasing projects across web development, cybersecurity, AI/MCP and DevOps. Built with Next.js.
 
 ## Pages
 - [Home](https://dorismond.fr/en): Introduction, role and featured projects.
 - [About](https://dorismond.fr/en/about): Biography, professional experience, education and skills.
-- [Projects](https://dorismond.fr/en/projets): All projects, filterable by category (Web, Cybersecurity, AI & MCP, DevOps, Software, Games, Academic).
+- [Projects](https://dorismond.fr/en/projets): All projects, filterable by category (Web, Cybersecurity, AI & MCP, Systems & DevOps, Software, Web3, Games, Academic).
 - [Contact](https://dorismond.fr/en/contact): Email, LinkedIn and GitHub.
 
 ## About

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getAllProjects, CATEGORIES } from "@/lib/content";
 import { alternatesFor } from "@/lib/site";
@@ -20,12 +21,28 @@ export default async function ProjectsPage({ params }) {
   const projects = getAllProjects(locale);
 
   return (
-    <div className="container-page py-16 sm:py-24">
-      <header className="mb-12 max-w-2xl">
-        <h1 className="text-4xl font-bold sm:text-5xl">{t("title")}</h1>
-        <p className="mt-4 text-lg text-muted">{t("intro")}</p>
+    <div className="pb-24">
+      <header className="pb-10 pt-24 sm:pt-32">
+        <div className="container-page mb-6 flex items-center gap-4">
+          <span className="hud-accent">01</span>
+          <span aria-hidden="true" className="h-px flex-1 rule-dotted" />
+          <span className="hud">{t("archiveMeta")}</span>
+        </div>
+        <div className="container-page">
+          <h1 className="display-lg text-accent-text">{t("title")}</h1>
+          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
+            {t("intro")}
+          </p>
+        </div>
       </header>
-      <ProjectsGrid projects={projects} categories={CATEGORIES} />
+
+      {/* ProjectsGrid reads the ?category= param with useSearchParams, which
+          requires a Suspense boundary for this route to stay prerendered. */}
+      <div className="container-page">
+        <Suspense fallback={null}>
+          <ProjectsGrid projects={projects} categories={CATEGORIES} />
+        </Suspense>
+      </div>
     </div>
   );
 }

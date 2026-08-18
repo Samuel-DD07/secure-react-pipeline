@@ -5,7 +5,7 @@
   "date": "2026-05-01",
   "title": "GameSearch - Moteur de recherche de jeux",
   "description": {
-    "fr": "Plateforme full-stack d'indexation et de recherche de jeux vidéo : backend d'indexation en Python (couvert par de nombreux tests) et interface web en Java/JavaScript.",
+    "fr": "Plateforme full-stack d’indexation et de recherche de jeux vidéo : backend d’indexation en Python (couvert par de nombreux tests) et interface web en Java/JavaScript.",
     "en": "Full-stack platform for indexing and searching video games: a Python indexing backend (heavily tested) and a Java/JavaScript web interface."
   },
   "tags": [
