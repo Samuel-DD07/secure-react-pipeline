@@ -1,0 +1,42 @@
+{
+  "slug": "mediatheque",
+  "category": "web",
+  "order": 20,
+  "featured": false,
+  "date": "2026-12-01",
+  "title": "Médiathèque",
+  "description": {
+    "fr": "Application de gestion de médiathèque en React 19 et TypeScript : catalogue avec recherche, filtres et pagination, nouveautés en défilement infini, emprunts et retours avec suivi des retards, espace d'administration. TanStack Query, React Router, Zustand, shadcn/ui et formulaires validés par zod, sur une API json-server avec règles métier (connexion, 3 emprunts maximum, ISBN unique). Tests Vitest, MSW et Playwright.",
+    "en": "Library management app in React 19 and TypeScript: catalogue with search, filters and pagination, infinite-scroll new arrivals, loans and returns with overdue tracking, admin area. TanStack Query, React Router, Zustand, shadcn/ui and zod-validated forms, on a json-server API with business rules (login, 3 loans maximum, unique ISBN). Vitest, MSW and Playwright tests."
+  },
+  "tags": [
+    "React",
+    "TypeScript",
+    "TanStack Query",
+    "Zustand",
+    "Vitest",
+    "Playwright"
+  ],
+  "cover": "/images/projets/mediatheque/cover.webp",
+  "images": [
+    "/images/projets/mediatheque/1.webp",
+    "/images/projets/mediatheque/2.webp",
+    "/images/projets/mediatheque/3.webp",
+    "/images/projets/mediatheque/4.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Rigueur",
+      "Sens du détail",
+      "Organisation",
+      "Autonomie"
+    ],
+    "en": [
+      "Rigor",
+      "Attention to detail",
+      "Organization",
+      "Autonomy"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/mediatheque"
+}

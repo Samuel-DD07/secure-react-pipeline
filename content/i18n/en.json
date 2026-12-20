@@ -46,7 +46,8 @@
     "galleryTitle": "Images and renders",
     "view": "View project",
     "back": "Back to projects",
-    "repo": "View the source code"
+    "repo": "View the source code",
+    "repoFirst": "First version source code"
   },
   "contact": {
     "title": "Contact me",

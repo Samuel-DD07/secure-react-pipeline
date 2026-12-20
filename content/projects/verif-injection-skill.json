@@ -1,0 +1,39 @@
+{
+  "slug": "verif-injection-skill",
+  "category": "ai",
+  "order": 10,
+  "featured": false,
+  "date": "2026-12-01",
+  "title": "Vérif injection - skill Claude",
+  "description": {
+    "fr": "Skill Claude qui repère les instructions cachées dans un document avant qu'une IA ne le lise : elle compare le texte extrait au rendu visible et signale texte blanc sur blanc, polices minuscules, texte hors page, annotations, métadonnées, JavaScript et caractères invisibles. Formats PDF (OCR pour les scans), DOCX, PPTX, ODT, HTML, Markdown et images ; verdict vert, orange ou rouge avec rapport et captures des zones suspectes.",
+    "en": "Claude skill that spots hidden instructions in a document before an AI reads it: it compares the extracted text with the visible rendering and flags white-on-white text, tiny fonts, off-page text, annotations, metadata, JavaScript and invisible characters. Supports PDF (OCR for scans), DOCX, PPTX, ODT, HTML, Markdown and images; green, orange or red verdict with a report and crops of suspicious areas."
+  },
+  "tags": [
+    "Python",
+    "PyMuPDF",
+    "Prompt injection",
+    "Claude",
+    "OCR"
+  ],
+  "cover": "/images/projets/verif-injection-skill/cover.webp",
+  "images": [
+    "/images/projets/verif-injection-skill/1.webp",
+    "/images/projets/verif-injection-skill/2.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Sécurité by design",
+      "Rigueur",
+      "Esprit critique",
+      "Curiosité"
+    ],
+    "en": [
+      "Security by design",
+      "Rigor",
+      "Critical thinking",
+      "Curiosity"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/verif-injection-skill"
+}

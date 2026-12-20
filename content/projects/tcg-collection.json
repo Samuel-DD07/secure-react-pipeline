@@ -1,0 +1,37 @@
+{
+  "slug": "tcg-collection",
+  "category": "web",
+  "order": 21,
+  "featured": false,
+  "date": "2026-10-01",
+  "title": "Collection TCG",
+  "description": {
+    "fr": "Application React de gestion d'une collection de cartes à collectionner : ajout de cartes, recherche, filtre par rareté, quantités, favoris, notes par carte et valeur totale de la collection. Construite étape par étape avec React 19, Vite et une API json-server.",
+    "en": "React app to manage a trading card collection: add cards, search, filter by rarity, quantities, favourites, per-card notes and total collection value. Built step by step with React 19, Vite and a json-server API."
+  },
+  "tags": [
+    "React",
+    "Vite",
+    "JavaScript",
+    "json-server"
+  ],
+  "cover": "/images/projets/tcg-collection/cover.webp",
+  "images": [
+    "/images/projets/tcg-collection/1.webp",
+    "/images/projets/tcg-collection/2.webp",
+    "/images/projets/tcg-collection/3.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Apprentissage continu",
+      "Organisation",
+      "Sens du détail"
+    ],
+    "en": [
+      "Continuous learning",
+      "Organization",
+      "Attention to detail"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/tcg-collection"
+}

@@ -1,7 +1,7 @@
 {
   "slug": "gamesearch",
   "category": "software",
-  "order": 17,
+  "order": 19,
   "date": "2026-05-01",
   "title": "GameSearch - Moteur de recherche de jeux",
   "description": {
@@ -29,5 +29,6 @@
       "Teamwork"
     ]
   },
-  "cover": "/images/projets/gamesearch/cover.webp"
+  "cover": "/images/projets/gamesearch/cover.webp",
+  "repo": "https://github.com/Samuel-DD07/game-search-engine"
 }
