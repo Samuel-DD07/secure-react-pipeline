@@ -1,0 +1,46 @@
+{
+  "slug": "kubernetes-cicd-pipeline-guide",
+  "category": "devops",
+  "order": 7,
+  "featured": false,
+  "date": "2026-05-01",
+  "title": "Pipeline CI/CD Kubernetes",
+  "description": {
+    "fr": "Guide pas à pas et configurations prêtes à l'emploi pour une application FastAPI + React : Dockerfiles, Docker Compose (PostgreSQL, Redis) et chart Helm. La pipeline GitHub Actions enchaîne lint et tests (ruff, pytest avec 80 % de couverture minimum, eslint, vitest), build et publication des images sur GHCR, scan Trivy, tests d'intégration, puis déploiements review, staging et production avec Helm sur un cluster Kind. Une première version, déployée sur Minikube avec audit de sécurité Bandit, est dans un second dépôt.",
+    "en": "Step-by-step guide and ready-to-use configuration for a FastAPI + React app: Dockerfiles, Docker Compose (PostgreSQL, Redis) and a Helm chart. The GitHub Actions pipeline runs lint and tests (ruff, pytest with 80% minimum coverage, eslint, vitest), builds and pushes images to GHCR, scans them with Trivy, runs integration tests, then deploys review, staging and production with Helm on a Kind cluster. A first version, deployed on Minikube with Bandit security auditing, lives in a second repository."
+  },
+  "tags": [
+    "Kubernetes",
+    "Helm",
+    "GitHub Actions",
+    "Docker",
+    "Trivy",
+    "FastAPI",
+    "React"
+  ],
+  "cover": "/images/projets/kubernetes-cicd-pipeline-guide/cover.webp",
+  "images": [
+    "/images/projets/kubernetes-cicd-pipeline-guide/1.webp",
+    "/images/projets/kubernetes-cicd-pipeline-guide/2.webp",
+    "/images/projets/kubernetes-cicd-pipeline-guide/3.webp",
+    "/images/projets/kubernetes-cicd-pipeline-guide/4.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Pédagogie",
+      "Rigueur",
+      "Documentation",
+      "Automatisation"
+    ],
+    "en": [
+      "Teaching",
+      "Rigor",
+      "Documentation",
+      "Automation"
+    ]
+  },
+  "repo": [
+    "https://github.com/Samuel-DD07/kubernetes-cicd-pipeline-guide",
+    "https://github.com/Samuel-DD07/devops-cicd-pipeline"
+  ]
+}

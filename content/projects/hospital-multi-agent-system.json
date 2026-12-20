@@ -1,0 +1,39 @@
+{
+  "slug": "hospital-multi-agent-system",
+  "category": "ai",
+  "order": 8,
+  "featured": false,
+  "date": "2026-04-01",
+  "title": "Système multi-agents hospitalier",
+  "description": {
+    "fr": "Exercice d'architecture multi-agents pour l'analyse de données hospitalières : un orchestrateur n8n interroge deux serveurs MCP en Python (FastMCP), l'un pour l'accès SQL en lecture seule à une base PostgreSQL (patients, services, séjours), l'autre pour les scores de risque, les alertes et les rapports, avec un tableau de bord Chart.js.",
+    "en": "Multi-agent architecture exercise for hospital data analysis: an n8n orchestrator queries two Python MCP servers (FastMCP), one for read-only SQL access to a PostgreSQL database (patients, wards, stays), the other for risk scores, alerts and reports, with a Chart.js dashboard."
+  },
+  "tags": [
+    "Python",
+    "MCP",
+    "n8n",
+    "PostgreSQL",
+    "Chart.js"
+  ],
+  "cover": "/images/projets/hospital-multi-agent-system/cover.webp",
+  "images": [
+    "/images/projets/hospital-multi-agent-system/1.webp",
+    "/images/projets/hospital-multi-agent-system/2.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Esprit d'analyse",
+      "Gestion du temps",
+      "Architecture",
+      "Curiosité"
+    ],
+    "en": [
+      "Analytical thinking",
+      "Time management",
+      "Architecture",
+      "Curiosity"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/hospital-multi-agent-system"
+}

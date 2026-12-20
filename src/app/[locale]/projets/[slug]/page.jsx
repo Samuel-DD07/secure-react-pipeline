@@ -32,6 +32,12 @@ export default async function ProjectPage({ params }) {
   const project = getProject(slug, locale);
   if (!project) notFound();
 
+  // repo: one URL or a list (current repo first, earlier versions after).
+  const repos = [project.repo]
+    .flat()
+    .filter(Boolean)
+    .map((r) => (r.startsWith("http") ? r : `https://github.com/${r}`));
+
   const t = await getTranslations({ locale, namespace: "project" });
   const tc = await getTranslations({ locale, namespace: "categories" });
   const year = project.date ? project.date.slice(0, 4) : null;
@@ -145,7 +151,7 @@ export default async function ProjectPage({ params }) {
           </Block>
         )}
 
-        {(project.link || project.repo) && (
+        {(project.link || repos.length > 0) && (
           <div className="flex flex-wrap gap-3 border-t border-border pt-10">
             {project.link && (
               <a
@@ -157,16 +163,18 @@ export default async function ProjectPage({ params }) {
                 {t("view")} <span aria-hidden="true">↗</span>
               </a>
             )}
-            {project.repo && (
+            {repos.map((repo, i) => (
               <a
-                href={project.repo}
+                key={repo}
+                href={repo}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-ghost"
               >
-                {t("repo")} <span aria-hidden="true">↗</span>
+                {i === 0 ? t("repo") : t("repoFirst")}{" "}
+                <span aria-hidden="true">↗</span>
               </a>
-            )}
+            ))}
           </div>
         )}
       </div>

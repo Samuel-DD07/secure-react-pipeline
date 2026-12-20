@@ -1,0 +1,42 @@
+{
+  "slug": "secure-react-pipeline",
+  "category": "devops",
+  "order": 6,
+  "featured": false,
+  "date": "2026-05-01",
+  "title": "Secure React Pipeline - DevSecOps",
+  "description": {
+    "fr": "Pipeline DevSecOps GitHub Actions qui protège ce portfolio Next.js bilingue. À chaque push et pull request, trois tâches tournent en parallèle : scans de sécurité (secrets avec Gitleaks, analyse statique avec Semgrep, rapport de dépendances OWASP Dependency-Check), lint et tests Jest, tests de bout en bout Playwright. Une fuite de secret ou une alerte Semgrep fait échouer la CI ; Vercel publie une préproduction par pull request et la production depuis main.",
+    "en": "GitHub Actions DevSecOps pipeline guarding this bilingual Next.js portfolio. On every push and pull request, three jobs run in parallel: security scans (secrets with Gitleaks, static analysis with Semgrep, OWASP Dependency-Check dependency report), lint and Jest tests, Playwright end-to-end tests. A leaked secret or a Semgrep finding fails the CI; Vercel ships a preview per pull request and production from main."
+  },
+  "tags": [
+    "GitHub Actions",
+    "Semgrep",
+    "Gitleaks",
+    "OWASP",
+    "Playwright",
+    "Next.js"
+  ],
+  "link": "https://secure-react-pipeline-prod.vercel.app",
+  "cover": "/images/projets/secure-react-pipeline/cover.webp",
+  "images": [
+    "/images/projets/secure-react-pipeline/1.webp",
+    "/images/projets/secure-react-pipeline/2.webp",
+    "/images/projets/secure-react-pipeline/3.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Rigueur",
+      "Sécurité by design",
+      "Automatisation",
+      "Autonomie"
+    ],
+    "en": [
+      "Rigor",
+      "Security by design",
+      "Automation",
+      "Autonomy"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/secure-react-pipeline"
+}

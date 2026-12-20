@@ -1,0 +1,41 @@
+{
+  "slug": "python-ai-agent",
+  "category": "ai",
+  "order": 9,
+  "featured": false,
+  "date": "2026-04-01",
+  "title": "Agent financier IA",
+  "description": {
+    "fr": "Agent conversationnel LangChain (GPT-4o mini) doté d'une quinzaine d'outils : recherche de clients et produits en SQLite, cours de bourse et portefeuille via yfinance, calculs de TVA, de marges et de prêts, conversion de devises, analyse de texte et recommandations. Mémoire de conversation, interface Streamlit, API FastAPI et déploiement Docker Compose.",
+    "en": "LangChain conversational agent (GPT-4o mini) with about fifteen tools: customer and product lookup in SQLite, stock prices and portfolio via yfinance, VAT, margin and loan calculations, currency conversion, text analysis and recommendations. Conversation memory, Streamlit interface, FastAPI API and Docker Compose deployment."
+  },
+  "tags": [
+    "Python",
+    "LangChain",
+    "OpenAI",
+    "Streamlit",
+    "FastAPI",
+    "Docker"
+  ],
+  "cover": "/images/projets/python-ai-agent/cover.webp",
+  "images": [
+    "/images/projets/python-ai-agent/1.webp",
+    "/images/projets/python-ai-agent/2.webp",
+    "/images/projets/python-ai-agent/3.webp"
+  ],
+  "softSkills": {
+    "fr": [
+      "Résolution de problèmes",
+      "Curiosité",
+      "Esprit d'analyse",
+      "Autonomie"
+    ],
+    "en": [
+      "Problem solving",
+      "Curiosity",
+      "Analytical thinking",
+      "Autonomy"
+    ]
+  },
+  "repo": "https://github.com/Samuel-DD07/python-ai-agent"
+}
